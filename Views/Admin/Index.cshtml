@@ -1,0 +1,92 @@
+@{ ViewData["Title"] = "Admin Dashboard"; Layout = "_AdminLayout"; }
+
+<div class="admin-topbar">
+    <h2>Dashboard</h2>
+    <div class="small text-muted">@DateTime.Now.ToString("dddd, dd MMMM yyyy")</div>
+</div>
+
+<div class="admin-stat-grid">
+    <div class="admin-stat">
+        <div class="icon">👥</div>
+        <div class="label">Total Members</div>
+        <div class="value">@ViewBag.TotalMembers</div>
+    </div>
+    <div class="admin-stat">
+        <div class="icon">💛</div>
+        <div class="label">Total Donations</div>
+        <div class="value">@ViewBag.TotalDonations</div>
+    </div>
+    <div class="admin-stat">
+        <div class="icon">💰</div>
+        <div class="label">Amount Raised</div>
+        <div class="value" style="font-size:1.3rem;">PKR @(((decimal)ViewBag.TotalAmount).ToString("N0"))</div>
+    </div>
+    <div class="admin-stat">
+        <div class="icon">💬</div>
+        <div class="label">Pending Queries</div>
+        <div class="value" style="color:@(ViewBag.PendingQueries > 0 ? "var(--orange)" : "var(--navy)");">@ViewBag.PendingQueries</div>
+    </div>
+</div>
+
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:28px;">
+    <!-- Recent Donations -->
+    <div class="card">
+        <div class="card-body" style="padding-bottom:0;">
+            <h3 style="margin-bottom:16px;">Recent Donations</h3>
+        </div>
+        <div class="table-wrap">
+            <table class="table">
+                <thead><tr><th>Donor</th><th>Cause</th><th>Amount</th><th>Date</th></tr></thead>
+                <tbody>
+                    @{
+                        var recentDonations = ViewBag.RecentDonations as List<GiveAID.Models.Donation> ?? new();
+                        if (!recentDonations.Any())
+                        {
+                            <tr><td colspan="4" class="text-center" style="padding:24px;">No donations yet.</td></tr>
+                        }
+                        foreach (var d in recentDonations)
+                        {
+                            <tr>
+                                <td>@d.DonorFirstName @d.DonorLastName</td>
+                                <td>@d.Cause?.Name</td>
+                                <td class="fw-bold">PKR @d.Amount.ToString("N0")</td>
+                                <td class="small">@d.CreatedAt.ToString("dd MMM")</td>
+                            </tr>
+                        }
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- Recent Members -->
+    <div class="card">
+        <div class="card-body" style="padding-bottom:0;">
+            <h3 style="margin-bottom:16px;">Recent Members</h3>
+        </div>
+        <div class="table-wrap">
+            <table class="table">
+                <thead><tr><th>Name</th><th>Email</th><th>Joined</th></tr></thead>
+                <tbody>
+                    @{
+                        var recentMembers = ViewBag.RecentMembers as List<GiveAID.Models.ApplicationUser> ?? new();
+                        if (!recentMembers.Any())
+                        {
+                            <tr><td colspan="3" class="text-center" style="padding:24px;">No members yet.</td></tr>
+                        }
+                        foreach (var m in recentMembers)
+                        {
+                            <tr>
+                                <td>@m.FullName</td>
+                                <td class="small">@m.Email</td>
+                                <td class="small">@m.CreatedAt.ToString("dd MMM yy")</td>
+                            </tr>
+                        }
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<style>@@media(max-width:768px){.admin-stat-grid{grid-template-columns:1fr 1fr!important;}}</style>

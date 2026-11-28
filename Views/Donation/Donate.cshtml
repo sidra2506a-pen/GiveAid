@@ -1,0 +1,201 @@
+@model GiveAID.ViewModels.DonateVM
+@{
+    ViewData["Title"] = "Donate";
+    var causes = ViewBag.Causes as List<GiveAID.Models.Cause> ?? new();
+    var selectedCause = ViewBag.SelectedCause as string;
+}
+
+<section class="page-hero">
+    <div class="container">
+        <h1>Make a Donation</h1>
+        <div class="breadcrumb">
+            <a asp-controller="Home" asp-action="Index">Home</a> / <span>Donate</span>
+        </div>
+    </div>
+</section>
+
+<section class="section bg-light">
+    <div class="container">
+        @if (!ViewData.ModelState.IsValid)
+        {
+            <div class="alert alert-danger">
+                @foreach (var e in ViewData.ModelState.Values.SelectMany(v => v.Errors))
+                {
+                    <div>⚠️ @e.ErrorMessage</div>
+                }
+            </div>
+        }
+
+        <form asp-action="Donate" asp-controller="Donation" method="post" id="donateForm">
+            @Html.AntiForgeryToken()
+            <div class="donate-layout">
+                <!-- Left: Form -->
+                <div>
+                    <!-- STEP 1: Choose Cause -->
+                    <div class="card card-body mb-3">
+                        <h3 style="margin-bottom:20px;">1. Choose a Cause</h3>
+                        <select asp-for="CauseId" class="form-control" required>
+                            <option value="">— Select a Cause —</option>
+                            @foreach (var c in causes)
+                            {
+                                <option value="@c.Id" selected="@(c.Slug == selectedCause || Model?.CauseId == c.Id)">@c.Icon @c.Name</option>
+                            }
+                        </select>
+                        <span asp-validation-for="CauseId" class="invalid-feedback"></span>
+                    </div>
+
+                    <!-- STEP 2: Amount -->
+                    <div class="card card-body mb-3">
+                        <h3 style="margin-bottom:20px;">2. Donation Amount (PKR)</h3>
+                        <div class="amount-grid">
+                            <button type="button" class="amount-btn" data-amount="500">PKR 500</button>
+                            <button type="button" class="amount-btn" data-amount="1000">PKR 1,000</button>
+                            <button type="button" class="amount-btn" data-amount="2500">PKR 2,500</button>
+                            <button type="button" class="amount-btn" data-amount="5000">PKR 5,000</button>
+                            <button type="button" class="amount-btn" data-amount="10000">PKR 10,000</button>
+                            <button type="button" class="amount-btn" data-amount="25000">PKR 25,000</button>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Or enter custom amount</label>
+                            <input asp-for="Amount" type="number" class="form-control" placeholder="Enter amount in PKR" min="100" />
+                            <span asp-validation-for="Amount" class="invalid-feedback"></span>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Donation Type</label>
+                            <div class="donation-type">
+                                <button type="button" class="type-btn active" data-type="one-time">One-Time</button>
+                                <button type="button" class="type-btn" data-type="monthly">Monthly</button>
+                            </div>
+                            <input asp-for="DonationType" type="hidden" value="one-time" />
+                        </div>
+                    </div>
+
+                    <!-- STEP 3: Personal Info -->
+                    <div class="card card-body mb-3">
+                        <h3 style="margin-bottom:20px;">3. Your Details</h3>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label class="form-label" asp-for="FirstName">First Name *</label>
+                                <input asp-for="FirstName" class="form-control" placeholder="Muhammad" />
+                                <span asp-validation-for="FirstName" class="invalid-feedback"></span>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" asp-for="LastName">Last Name *</label>
+                                <input asp-for="LastName" class="form-control" placeholder="Ali" />
+                                <span asp-validation-for="LastName" class="invalid-feedback"></span>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" asp-for="Email">Email (for receipt) *</label>
+                            <input asp-for="Email" type="email" class="form-control" placeholder="ali@example.com" />
+                            <span asp-validation-for="Email" class="invalid-feedback"></span>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label class="form-label" asp-for="Phone">Phone</label>
+                                <input asp-for="Phone" class="form-control" placeholder="+92 300 1234567" />
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" asp-for="City">City</label>
+                                <input asp-for="City" class="form-control" placeholder="Lahore" />
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" asp-for="Message">Message (optional)</label>
+                            <textarea asp-for="Message" class="form-control" rows="3" placeholder="A word of encouragement…"></textarea>
+                        </div>
+                        <div class="form-check">
+                            <input asp-for="IsAnonymous" type="checkbox" />
+                            <label asp-for="IsAnonymous" class="form-label" style="font-weight:400;margin:0;">Donate anonymously (your name won't appear publicly)</label>
+                        </div>
+                    </div>
+
+                    <!-- STEP 4: Payment -->
+                    <div class="card card-body">
+                        <h3 style="margin-bottom:20px;">4. Payment Details</h3>
+                        <div class="card-icons">🏦💳🏧</div>
+                        <p class="small text-muted mb-3">Your card details are validated locally and are NOT stored on our servers.</p>
+                        <div class="form-group">
+                            <label class="form-label" asp-for="CardName">Cardholder Name *</label>
+                            <input asp-for="CardName" class="form-control" placeholder="Name on card" />
+                            <span asp-validation-for="CardName" class="invalid-feedback"></span>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" asp-for="CardNumber">Card Number *</label>
+                            <input asp-for="CardNumber" class="form-control" placeholder="1234 5678 9012 3456" maxlength="19" id="cardNum" />
+                            <span asp-validation-for="CardNumber" class="invalid-feedback"></span>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label class="form-label" asp-for="CardExpiry">Expiry (MM/YY) *</label>
+                                <input asp-for="CardExpiry" class="form-control" placeholder="MM/YY" maxlength="5" id="cardExp" />
+                                <span asp-validation-for="CardExpiry" class="invalid-feedback"></span>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" asp-for="CardCvv">CVV *</label>
+                                <input asp-for="CardCvv" class="form-control" placeholder="123" maxlength="4" type="password" />
+                                <span asp-validation-for="CardCvv" class="invalid-feedback"></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right: Order Summary -->
+                <div>
+                    <div class="card card-body" style="position:sticky;top:90px;">
+                        <h3 style="margin-bottom:20px;">Order Summary</h3>
+                        <div class="order-summary">
+                            <div class="order-row"><span>Cause</span><span id="sumCause">—</span></div>
+                            <div class="order-row"><span>Amount</span><span id="sumAmount">PKR 0</span></div>
+                            <div class="order-row"><span>Type</span><span id="sumType">One-Time</span></div>
+                            <div class="order-row" style="font-size:1.1rem;"><span>Total</span><span id="sumTotal" style="color:var(--orange);">PKR 0</span></div>
+                        </div>
+
+                        <div style="background:rgba(249,115,22,.07);border:1px solid rgba(249,115,22,.2);border-radius:var(--radius);padding:14px;margin-bottom:20px;">
+                            <div class="d-flex gap-2 align-center">
+                                <span>🔒</span>
+                                <span class="small fw-bold" style="color:var(--navy);">Secure Encrypted Payment</span>
+                            </div>
+                            <p class="small mt-1" style="margin:0;">Receipt emailed instantly after donation.</p>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary btn-block btn-lg">
+                            💛 Complete Donation
+                        </button>
+                        <p class="small text-center text-muted mt-2">By donating, you agree to our Terms of Use.</p>
+                    </div>
+                </div>
+            </div>
+        </form>
+    </div>
+</section>
+
+@section Scripts {
+@await Html.PartialAsync("_ValidationScriptsPartial")
+<script>
+// Live order summary
+const causeSelect = document.getElementById('CauseId');
+const amountInput = document.getElementById('Amount');
+const typeInput   = document.getElementById('DonationType');
+function updateSummary() {
+    const selectedOpt = causeSelect.options[causeSelect.selectedIndex];
+    document.getElementById('sumCause').textContent  = causeSelect.value ? selectedOpt.text : '—';
+    const amt = parseFloat(amountInput.value) || 0;
+    document.getElementById('sumAmount').textContent = 'PKR ' + amt.toLocaleString();
+    document.getElementById('sumTotal').textContent  = 'PKR ' + amt.toLocaleString();
+    document.getElementById('sumType').textContent   = typeInput.value === 'monthly' ? 'Monthly' : 'One-Time';
+}
+causeSelect.addEventListener('change', updateSummary);
+amountInput.addEventListener('input', updateSummary);
+document.querySelectorAll('.type-btn').forEach(b => b.addEventListener('click', () => setTimeout(updateSummary, 10)));
+
+// Card number formatter
+document.getElementById('cardNum')?.addEventListener('input', function(){
+    this.value = this.value.replace(/\D/g,'').replace(/(.{4})/g,'$1 ').trim();
+});
+// Expiry formatter
+document.getElementById('cardExp')?.addEventListener('input', function(){
+    this.value = this.value.replace(/\D/g,'').replace(/^(\d{2})(\d)/,'$1/$2');
+});
+</script>
+}

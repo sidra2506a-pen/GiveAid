@@ -1,0 +1,70 @@
+@model List<GiveAID.Models.Partner>
+@{ ViewData["Title"] = "Partners"; Layout = "_AdminLayout"; }
+
+<div class="admin-topbar">
+    <h2>Partners (@Model.Count)</h2>
+    <button class="btn btn-primary btn-sm" onclick="document.getElementById('partnerModal').classList.add('active')">+ Add Partner</button>
+</div>
+
+<div class="card">
+    <div class="table-wrap">
+        <table class="table">
+            <thead><tr><th>Name</th><th>Tier</th><th>Website</th><th>Status</th></tr></thead>
+            <tbody>
+                @foreach (var p in Model)
+                {
+                    <tr>
+                        <td class="fw-bold">@p.Name</td>
+                        <td><span class="partner-tier tier-@p.Tier.ToLower()">@p.Tier</span></td>
+                        <td><a href="@p.Website" target="_blank" class="small" style="color:var(--orange);">@(p.Website ?? "—")</a></td>
+                        <td><span class="badge @(p.IsActive ? "badge-success" : "badge-muted")">@(p.IsActive ? "Active" : "Inactive")</span></td>
+                    </tr>
+                }
+                @if (!Model.Any())
+                {
+                    <tr><td colspan="4" class="text-center" style="padding:40px;">No partners added yet.</td></tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<!-- Add Partner Modal -->
+<div class="modal-overlay" id="partnerModal">
+    <div class="modal-box">
+        <button class="modal-close" onclick="document.getElementById('partnerModal').classList.remove('active')">✕</button>
+        <h3 style="margin-bottom:20px;">Add Partner</h3>
+        <form asp-action="SavePartner" asp-controller="Admin" method="post" enctype="multipart/form-data">
+            @Html.AntiForgeryToken()
+            <div class="form-group">
+                <label class="form-label">Name</label>
+                <input type="text" name="Name" class="form-control" required />
+            </div>
+            <div class="form-group">
+                <label class="form-label">Tier</label>
+                <select name="Tier" class="form-control">
+                    <option>Platinum</option>
+                    <option>Gold</option>
+                    <option>Silver</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label class="form-label">Website</label>
+                <input type="url" name="Website" class="form-control" placeholder="https://" />
+            </div>
+            <div class="form-group">
+                <label class="form-label">Description</label>
+                <textarea name="Description" class="form-control" rows="2"></textarea>
+            </div>
+            <div class="form-group">
+                <label class="form-label">Logo (optional)</label>
+                <input type="file" name="logo" class="form-control" accept="image/*" />
+            </div>
+            <div class="form-check mb-3">
+                <input type="checkbox" name="IsActive" value="true" checked />
+                <label class="form-label" style="font-weight:400;margin:0;">Active</label>
+            </div>
+            <button type="submit" class="btn btn-primary btn-block">Save Partner</button>
+        </form>
+    </div>
+</div>

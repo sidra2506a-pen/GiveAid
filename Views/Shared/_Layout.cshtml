@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] — Give-AID</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="~/css/style.css" asp-append-version="true" />
+</head>
+<body>
+
+<!-- ══ NAVBAR ══════════════════════════════════════════ -->
+<nav class="navbar">
+    <div class="navbar-inner">
+        <a class="navbar-brand" asp-controller="Home" asp-action="Index">
+            <div class="logo-mark">G</div>
+            <span class="brand-name">Give-<span>AID</span></span>
+        </a>
+
+        <ul class="nav-menu">
+            <li><a class="nav-link" asp-controller="Home" asp-action="Index">Home</a></li>
+            <li><a class="nav-link" asp-controller="Home" asp-action="About">About</a></li>
+            <li><a class="nav-link" asp-controller="Home" asp-action="Programmes">Programmes</a></li>
+            <li><a class="nav-link" asp-controller="Home" asp-action="Gallery">Gallery</a></li>
+            <li><a class="nav-link" asp-controller="Home" asp-action="Partners">Partners</a></li>
+            <li><a class="nav-link" asp-controller="Home" asp-action="Contact">Contact</a></li>
+            <li><a class="nav-link" asp-controller="Home" asp-action="HelpCentre">Help</a></li>
+        </ul>
+
+        <div class="nav-actions">
+            @if (User.Identity!.IsAuthenticated)
+            {
+                if (User.IsInRole("Admin"))
+                {
+                    <a class="btn btn-outline btn-sm" asp-controller="Admin" asp-action="Index">Admin Panel</a>
+                }
+                else
+                {
+                    <a class="btn btn-outline btn-sm" asp-controller="User" asp-action="Dashboard">Dashboard</a>
+                    <a class="btn btn-primary btn-sm" asp-controller="Donation" asp-action="Donate">Donate Now</a>
+                }
+                <a class="btn btn-outline btn-sm" asp-controller="User" asp-action="Logout">Logout</a>
+            }
+            else
+            {
+                <a class="btn btn-outline btn-sm" asp-controller="User" asp-action="Register">Register</a>
+                <a class="btn btn-outline btn-sm" asp-controller="User" asp-action="Login">Login</a>
+            }
+        </div>
+
+        <button class="nav-toggle" onclick="this.closest('nav').querySelector('.nav-menu').classList.toggle('open');this.closest('nav').querySelector('.nav-actions').classList.toggle('open');">
+            <span></span><span></span><span></span>
+        </button>
+    </div>
+</nav>
+
+<!-- ══ MAIN ════════════════════════════════════════════ -->
+<main>
+    @RenderBody()
+</main>
+
+<!-- ══ FOOTER ══════════════════════════════════════════ -->
+<footer class="footer">
+    <div class="container">
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <div class="brand-name">Give-<span>AID</span></div>
+                <p>Connecting compassionate donors with meaningful causes. Together we build a better world, one act of generosity at a time.</p>
+                <div class="social-links">
+                    <a class="social-link" href="#" title="Facebook">𝕗</a>
+                    <a class="social-link" href="#" title="Twitter">𝕏</a>
+                    <a class="social-link" href="#" title="Instagram">◎</a>
+                    <a class="social-link" href="#" title="LinkedIn">in</a>
+                </div>
+            </div>
+            <div>
+                <div class="footer-heading">Quick Links</div>
+                <ul class="footer-links">
+                    <li><a asp-controller="Home" asp-action="About">About Us</a></li>
+                    <li><a asp-controller="Home" asp-action="Programmes">Programmes</a></li>
+                    <li><a asp-controller="Home" asp-action="Gallery">Gallery</a></li>
+                    <li><a asp-controller="Home" asp-action="Partners">Partners</a></li>
+                    <li><a asp-controller="Donation" asp-action="Donate">Donate Now</a></li>
+                </ul>
+            </div>
+            <div>
+                <div class="footer-heading">Support</div>
+                <ul class="footer-links">
+                    <li><a asp-controller="Home" asp-action="HelpCentre">Help Centre</a></li>
+                    <li><a asp-controller="Home" asp-action="Contact">Contact Us</a></li>
+                    <li><a asp-controller="User" asp-action="Register">Register</a></li>
+                    <li><a asp-controller="User" asp-action="Login">Login</a></li>
+                </ul>
+            </div>
+            <div class="footer-newsletter">
+                <div class="footer-heading">Newsletter</div>
+                <p>Get updates on causes and impact stories delivered to your inbox.</p>
+                <div class="newsletter-form">
+                    <input type="email" placeholder="Your email…" />
+                    <button type="button">Subscribe</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <div class="container" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;">
+            <span>&copy; @DateTime.Now.Year Give-AID. All rights reserved.</span>
+            <span>Built with ❤️ for humanity</span>
+            <div style="display:flex;gap:16px;">
+                <a href="#">Privacy Policy</a>
+                <a href="#">Terms of Use</a>
+            </div>
+        </div>
+    </div>
+</footer>
+
+<script src="~/js/main.js" asp-append-version="true"></script>
+@await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

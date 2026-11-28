@@ -1,0 +1,59 @@
+@model List<GiveAID.Models.GalleryImage>
+@{ ViewData["Title"] = "Gallery"; }
+
+<section class="page-hero">
+    <div class="container">
+        <h1>Gallery</h1>
+        <div class="breadcrumb">
+            <a asp-controller="Home" asp-action="Index">Home</a> / <span>Gallery</span>
+        </div>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+        <div class="section-heading">
+            <div class="badge">Our Work</div>
+            <h2>Impact in Pictures</h2>
+            <p>A glimpse into the communities we serve and the lives we touch.</p>
+            <div class="section-divider"></div>
+        </div>
+
+        @{
+            var categories = Model.Select(g => g.Category).Distinct().ToList();
+        }
+        @if (categories.Any())
+        {
+            <div class="d-flex gap-1 flex-wrap mb-3">
+                <button class="btn btn-primary btn-sm filter-btn" data-cat="all">All</button>
+                @foreach (var cat in categories)
+                {
+                    <button class="btn btn-outline btn-sm filter-btn" data-cat="@cat">@cat</button>
+                }
+            </div>
+        }
+
+        @if (!Model.Any())
+        {
+            <div class="text-center" style="padding:60px 0;">
+                <div style="font-size:4rem;margin-bottom:16px;">🖼️</div>
+                <h3>No images yet</h3>
+                <p>Gallery images will appear here once uploaded by admin.</p>
+            </div>
+        }
+        else
+        {
+            <div class="gallery-grid">
+                @foreach (var img in Model)
+                {
+                    <div class="gallery-item" data-cat="@img.Category">
+                        <img src="@img.ImagePath" alt="@img.Caption" loading="lazy" />
+                        <div class="overlay">
+                            <span style="color:white;font-weight:600;">@img.Caption</span>
+                        </div>
+                    </div>
+                }
+            </div>
+        }
+    </div>
+</section>

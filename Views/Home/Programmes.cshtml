@@ -1,0 +1,80 @@
+@model List<GiveAID.Models.Programme>
+@{ ViewData["Title"] = "Programmes"; }
+
+<section class="page-hero">
+    <div class="container">
+        <h1>Our Programmes</h1>
+        <div class="breadcrumb">
+            <a asp-controller="Home" asp-action="Index">Home</a> / <span>Programmes</span>
+        </div>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+        <div class="section-heading">
+            <div class="badge">Community Initiatives</div>
+            <h2>Making Change on the Ground</h2>
+            <p>Our programmes bring together donors, volunteers and NGOs to deliver real impact across Pakistan.</p>
+            <div class="section-divider"></div>
+        </div>
+
+        @if (!Model.Any())
+        {
+            <div class="text-center" style="padding:60px 0;">
+                <div style="font-size:4rem;margin-bottom:16px;">📋</div>
+                <h3>No programmes yet</h3>
+                <p>Check back soon for upcoming community initiatives.</p>
+            </div>
+        }
+        else
+        {
+            <div class="programmes-grid">
+                @foreach (var p in Model)
+                {
+                    <div class="card card-body">
+                        <div class="prog-badge @p.Status.ToLower()">@p.Status</div>
+                        <h3 style="margin-bottom:10px;">@p.Name</h3>
+                        <div class="small text-muted mb-2">@p.Category</div>
+                        <p>@p.Description</p>
+                        <div class="d-flex gap-2 mt-2" style="font-size:.85rem;color:var(--muted);flex-wrap:wrap;">
+                            <span>📍 @p.Location</span>
+                            <span>📅 @p.DateInfo</span>
+                        </div>
+                        <div class="d-flex justify-between align-center mt-3">
+                            <span class="small text-muted">@p.InterestedCount interested</span>
+                            @if (User.IsInRole("User"))
+                            {
+                                <button class="btn btn-primary btn-sm interest-btn" data-id="@p.Id">Register Interest</button>
+                            }
+                            else if (!User.Identity!.IsAuthenticated)
+                            {
+                                <a class="btn btn-outline btn-sm" asp-controller="User" asp-action="Login">Login to Register</a>
+                            }
+                        </div>
+                    </div>
+                }
+            </div>
+        }
+    </div>
+</section>
+
+@section Scripts {
+<script>
+document.querySelectorAll('.interest-btn').forEach(btn => {
+    btn.addEventListener('click', async () => {
+        const id = btn.dataset.id;
+        btn.disabled = true;
+        const res = await fetch('/User/RegisterInterest', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+            body: `programmeId=${id}&__RequestVerificationToken=${document.querySelector('[name=__RequestVerificationToken]')?.value||''}`
+        });
+        const data = await res.json();
+        if (data.success) { btn.textContent = '✓ Registered'; btn.classList.remove('btn-primary'); btn.classList.add('btn-outline'); }
+        else { btn.disabled = false; }
+    });
+});
+</script>
+@Html.AntiForgeryToken()
+}

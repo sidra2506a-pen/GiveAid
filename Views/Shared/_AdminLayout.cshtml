@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] — Give-AID Admin</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="~/css/style.css" asp-append-version="true" />
+</head>
+<body>
+<div class="admin-layout">
+    <!-- Sidebar -->
+    <aside class="admin-sidebar">
+        <div class="admin-brand">
+            <div class="brand">Give-<span>AID</span> Admin</div>
+        </div>
+        <div class="admin-nav-label">Main</div>
+        <a class="admin-nav-link @(ViewData["Title"]?.ToString() == "Admin Dashboard" ? "active" : "")" asp-controller="Admin" asp-action="Index">📊 Dashboard</a>
+        <a class="admin-nav-link @(ViewData["Title"]?.ToString() == "Members" ? "active" : "")" asp-controller="Admin" asp-action="Members">👥 Members</a>
+        <a class="admin-nav-link @(ViewData["Title"]?.ToString() == "Donations" ? "active" : "")" asp-controller="Admin" asp-action="Donations">💛 Donations</a>
+        <div class="admin-nav-label">Content</div>
+        <a class="admin-nav-link @(ViewData["Title"]?.ToString() == "Causes" ? "active" : "")" asp-controller="Admin" asp-action="Causes">🎯 Causes</a>
+        <a class="admin-nav-link @(ViewData["Title"]?.ToString() == "NGOs" ? "active" : "")" asp-controller="Admin" asp-action="NGOs">🏢 NGOs</a>
+        <a class="admin-nav-link @(ViewData["Title"]?.ToString() == "Partners" ? "active" : "")" asp-controller="Admin" asp-action="Partners">🤝 Partners</a>
+        <a class="admin-nav-link @(ViewData["Title"]?.ToString() == "Gallery" ? "active" : "")" asp-controller="Admin" asp-action="Gallery">🖼️ Gallery</a>
+        <a class="admin-nav-link @(ViewData["Title"]?.ToString() == "Programmes" ? "active" : "")" asp-controller="Admin" asp-action="Programmes">📋 Programmes</a>
+        <div class="admin-nav-label">Support</div>
+        <a class="admin-nav-link @(ViewData["Title"]?.ToString() == "Queries" ? "active" : "")" asp-controller="Admin" asp-action="Queries">💬 Queries</a>
+        <div class="admin-nav-label">Account</div>
+        <a class="admin-nav-link" asp-controller="Home" asp-action="Index">🌍 View Site</a>
+        <a class="admin-nav-link" asp-controller="User" asp-action="Logout" style="color:#ef4444;">🚪 Logout</a>
+    </aside>
+
+    <!-- Content -->
+    <main class="admin-content">
+        @RenderBody()
+    </main>
+</div>
+<script src="~/js/main.js" asp-append-version="true"></script>
+@await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

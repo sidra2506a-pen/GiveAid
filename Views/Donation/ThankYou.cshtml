@@ -1,0 +1,27 @@
+@{ ViewData["Title"] = "Thank You"; }
+
+<section class="section" style="min-height:70vh;display:flex;align-items:center;">
+    <div class="container">
+        <div class="thankyou-card card card-body">
+            <div class="thankyou-icon">🎉</div>
+            <h2 style="margin-bottom:12px;">Thank You, @TempData["DonorName"]!</h2>
+            <p style="font-size:1.1rem;margin-bottom:28px;">Your donation to <strong>@TempData["DonationCause"]</strong> of <strong>PKR @TempData["DonationAmount"]</strong> has been received. A receipt has been sent to your email.</p>
+
+            <div style="background:var(--light);border-radius:var(--radius);padding:20px;margin-bottom:28px;display:inline-block;min-width:280px;">
+                <div class="small text-muted mb-1">Receipt Number</div>
+                <div class="fw-bold" style="font-size:1.2rem;color:var(--navy);font-family:monospace;">@TempData["DonationReceipt"]</div>
+            </div>
+
+            <p style="margin-bottom:28px;">Your generosity is changing lives. May Allah bless you for your kindness. 🙏</p>
+
+            <div class="d-flex gap-2 justify-between" style="justify-content:center;flex-wrap:wrap;">
+                <a class="btn btn-primary" asp-controller="Home" asp-action="Index">Back to Home</a>
+                <a class="btn btn-outline" asp-controller="Donation" asp-action="Donate">Donate Again</a>
+                @if (User.IsInRole("User"))
+                {
+                    <a class="btn btn-outline" asp-controller="User" asp-action="Dashboard">My Dashboard</a>
+                }
+            </div>
+        </div>
+    </div>
+</section>

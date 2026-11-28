@@ -1,0 +1,41 @@
+@model List<GiveAID.Models.ApplicationUser>
+@{ ViewData["Title"] = "Members"; Layout = "_AdminLayout"; }
+
+<div class="admin-topbar">
+    <h2>Members (@Model.Count)</h2>
+</div>
+
+<div class="card">
+    <div class="table-wrap">
+        <table class="table">
+            <thead>
+                <tr><th>Name</th><th>Email</th><th>City</th><th>Joined</th><th>Status</th><th>Action</th></tr>
+            </thead>
+            <tbody>
+                @foreach (var m in Model)
+                {
+                    <tr>
+                        <td class="fw-bold">@m.FullName</td>
+                        <td class="small">@m.Email</td>
+                        <td>@(m.City ?? "—")</td>
+                        <td class="small">@m.CreatedAt.ToString("dd MMM yy")</td>
+                        <td><span class="badge @(m.IsActive ? "badge-success" : "badge-danger")">@(m.IsActive ? "Active" : "Inactive")</span></td>
+                        <td>
+                            <form asp-action="ToggleMember" asp-controller="Admin" method="post" style="display:inline;">
+                                @Html.AntiForgeryToken()
+                                <input type="hidden" name="id" value="@m.Id" />
+                                <button type="submit" class="btn btn-sm @(m.IsActive ? "btn-outline" : "btn-primary")">
+                                    @(m.IsActive ? "Deactivate" : "Activate")
+                                </button>
+                            </form>
+                        </td>
+                    </tr>
+                }
+                @if (!Model.Any())
+                {
+                    <tr><td colspan="6" class="text-center" style="padding:40px;">No members registered yet.</td></tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

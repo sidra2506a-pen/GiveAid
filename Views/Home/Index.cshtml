@@ -1,0 +1,222 @@
+@{
+    ViewData["Title"] = "Home";
+    var causes = ViewBag.Causes as List<GiveAID.Models.Cause> ?? new();
+    var partners = ViewBag.Partners as List<GiveAID.Models.Partner> ?? new();
+    var programmes = ViewBag.Programmes as List<GiveAID.Models.Programme> ?? new();
+}
+
+<!-- ══ HERO ═══════════════════════════════════════════ -->
+<section class="hero">
+    <div class="hero-inner">
+        <div class="hero-content">
+            <div class="hero-badge">🌍 Making a Difference Since 2015</div>
+            <h1>Give Hope,<br /><span>Change Lives</span></h1>
+            <p>Give-AID connects generous donors with verified NGOs and meaningful causes. Every rupee you donate transforms a life and strengthens communities across Pakistan.</p>
+            <div class="hero-actions">
+                <a class="btn btn-primary btn-lg" asp-controller="Donation" asp-action="Donate">Donate Now 💛</a>
+                <a class="btn btn-outline-white btn-lg" asp-controller="Home" asp-action="About">Our Mission</a>
+            </div>
+            <div class="hero-stats">
+                <div class="hero-stat">
+                    <div class="num counter" data-target="@(ViewBag.TotalDonations ?? 0)">0</div>
+                    <div class="lbl">Donations</div>
+                </div>
+                <div class="hero-stat">
+                    <div class="num counter" data-target="@(ViewBag.TotalMembers ?? 0)">0</div>
+                    <div class="lbl">Members</div>
+                </div>
+                <div class="hero-stat">
+                    <div class="num counter" data-target="@(ViewBag.TotalNGOs ?? 0)">0</div>
+                    <div class="lbl">NGOs</div>
+                </div>
+            </div>
+        </div>
+        <div class="hero-visual">
+            <div class="globe-container">
+                <canvas id="globe-canvas"></canvas>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ══ CAUSES ════════════════════════════════════════ -->
+<section class="section bg-light">
+    <div class="container">
+        <div class="section-heading">
+            <div class="badge">Our Causes</div>
+            <h2>Fund What Matters</h2>
+            <p>Choose a cause close to your heart and see the direct impact your donation creates.</p>
+            <div class="section-divider"></div>
+        </div>
+        <div class="causes-grid">
+            @foreach (var c in causes)
+            {
+                var pct = c.GoalAmount > 0 ? Math.Min((double)(c.RaisedAmount / c.GoalAmount * 100), 100) : 0;
+                <div class="card cause-card">
+                    <div class="cause-top">
+                        <div class="cause-emoji">@c.Icon</div>
+                        <h3>@c.Name</h3>
+                        <p>@c.Description</p>
+                        <div class="cause-progress">
+                            <div class="cause-progress-bar" data-width="@pct.ToString("0")" style="width:0"></div>
+                        </div>
+                        <div class="cause-meta">
+                            <span>Raised: <strong>PKR @c.RaisedAmount.ToString("N0")</strong></span>
+                            <span>Goal: <strong>PKR @c.GoalAmount.ToString("N0")</strong></span>
+                        </div>
+                    </div>
+                    <div class="cause-footer">
+                        <a class="btn btn-primary btn-sm btn-block" asp-controller="Donation" asp-action="Donate" asp-route-cause="@c.Slug">Donate to This Cause</a>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</section>
+
+<!-- ══ STATS BANNER ═══════════════════════════════════ -->
+<section class="stats-banner">
+    <div class="container">
+        <div class="stats-grid">
+            <div class="stat-item">
+                <div class="number counter" data-target="9">0</div>
+                <div class="label">Active Causes</div>
+            </div>
+            <div class="stat-item">
+                <div class="number counter" data-target="@(ViewBag.TotalMembers ?? 0)">0</div>
+                <div class="label">Registered Members</div>
+            </div>
+            <div class="stat-item">
+                <div class="number counter" data-target="@(ViewBag.TotalNGOs ?? 0)">0</div>
+                <div class="label">Partner NGOs</div>
+            </div>
+            <div class="stat-item">
+                <div class="number counter" data-target="@(ViewBag.TotalDonations ?? 0)">0</div>
+                <div class="label">Donations Made</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ══ HOW IT WORKS ═══════════════════════════════════ -->
+<section class="section">
+    <div class="container">
+        <div class="section-heading">
+            <div class="badge">Process</div>
+            <h2>How Give-AID Works</h2>
+            <p>Three simple steps to make your donation count.</p>
+            <div class="section-divider"></div>
+        </div>
+        <div class="d-flex flex-wrap gap-3 justify-between">
+            <div class="card card-body text-center" style="flex:1;min-width:220px;">
+                <div class="card-icon" style="margin:0 auto 18px;">1️⃣</div>
+                <h3>Choose a Cause</h3>
+                <p>Browse our verified causes and select the one that resonates with your values.</p>
+            </div>
+            <div class="card card-body text-center" style="flex:1;min-width:220px;">
+                <div class="card-icon" style="margin:0 auto 18px;">2️⃣</div>
+                <h3>Donate Securely</h3>
+                <p>Make your contribution online in seconds. Every amount matters — no donation is too small.</p>
+            </div>
+            <div class="card card-body text-center" style="flex:1;min-width:220px;">
+                <div class="card-icon" style="margin:0 auto 18px;">3️⃣</div>
+                <h3>See the Impact</h3>
+                <p>Receive a receipt, track progress and read real stories of lives you've transformed.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ══ PROGRAMMES ═════════════════════════════════════ -->
+@if (programmes.Any())
+{
+    <section class="section bg-light">
+        <div class="container">
+            <div class="section-heading">
+                <div class="badge">Programmes</div>
+                <h2>Active Programmes</h2>
+                <p>Join our community initiatives and volunteer programmes happening across Pakistan.</p>
+                <div class="section-divider"></div>
+            </div>
+            <div class="programmes-grid">
+                @foreach (var p in programmes)
+                {
+                    <div class="card card-body">
+                        <div class="prog-badge @p.Status.ToLower()">@p.Status</div>
+                        <h3>@p.Name</h3>
+                        <p>@p.Description</p>
+                        <div class="d-flex gap-2 mt-2" style="font-size:.85rem;color:var(--muted);">
+                            <span>📍 @p.Location</span>
+                            <span>📅 @p.DateInfo</span>
+                        </div>
+                        <div class="mt-2">
+                            <span class="small text-muted">@p.InterestedCount interested</span>
+                        </div>
+                    </div>
+                }
+            </div>
+            <div class="text-center mt-3">
+                <a class="btn btn-outline" asp-controller="Home" asp-action="Programmes">View All Programmes</a>
+            </div>
+        </div>
+    </section>
+}
+
+<!-- ══ PARTNERS ═══════════════════════════════════════ -->
+@if (partners.Any())
+{
+    <section class="section">
+        <div class="container">
+            <div class="section-heading">
+                <div class="badge">Partners</div>
+                <h2>Trusted Organizations</h2>
+                <div class="section-divider"></div>
+            </div>
+            <div class="partners-grid">
+                @foreach (var p in partners)
+                {
+                    <div class="partner-card">
+                        @if (!string.IsNullOrEmpty(p.LogoPath))
+                        {
+                            <img src="@p.LogoPath" alt="@p.Name" style="max-height:60px;object-fit:contain;" />
+                        }
+                        else
+                        {
+                            <span style="font-weight:700;color:var(--navy);">@p.Name</span>
+                        }
+                    </div>
+                }
+            </div>
+        </div>
+    </section>
+}
+
+<!-- ══ CTA ════════════════════════════════════════════ -->
+<section class="cta-banner">
+    <div class="container">
+        <h2>Ready to Make a Difference?</h2>
+        <p>Join thousands of donors who are changing lives every day across Pakistan.</p>
+        <div class="d-flex gap-2 justify-between" style="justify-content:center;flex-wrap:wrap;">
+            <a class="btn btn-outline-white btn-lg" asp-controller="Donation" asp-action="Donate">Donate Now</a>
+            <a class="btn" style="background:var(--white);color:var(--orange);" id="inviteBtn">Invite a Friend</a>
+        </div>
+    </div>
+</section>
+
+<!-- ══ INVITE MODAL ═══════════════════════════════════ -->
+<div class="modal-overlay" id="inviteModal">
+    <div class="modal-box">
+        <button class="modal-close" id="closeInvite">✕</button>
+        <h3 style="margin-bottom:6px;">Invite a Friend</h3>
+        <p style="margin-bottom:24px;">Share the mission and inspire someone to donate.</p>
+        <form id="inviteForm">
+            @Html.AntiForgeryToken()
+            <div class="form-group">
+                <label class="form-label">Friend's Email</label>
+                <input type="email" id="friendEmail" class="form-control" placeholder="friend@example.com" required />
+            </div>
+            <button type="submit" class="btn btn-primary btn-block">Send Invitation</button>
+        </form>
+        <p id="inviteResult" class="mt-2 text-center" style="font-weight:600;color:var(--orange);"></p>
+    </div>
+</div>

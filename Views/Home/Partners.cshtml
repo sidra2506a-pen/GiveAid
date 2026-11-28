@@ -1,0 +1,79 @@
+@model List<GiveAID.Models.Partner>
+@{ ViewData["Title"] = "Partners"; }
+
+<section class="page-hero">
+    <div class="container">
+        <h1>Our Partners</h1>
+        <div class="breadcrumb">
+            <a asp-controller="Home" asp-action="Index">Home</a> / <span>Partners</span>
+        </div>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+        <div class="section-heading">
+            <div class="badge">Partnerships</div>
+            <h2>Trusted Organizations</h2>
+            <p>We work with verified NGOs and corporate partners who share our commitment to social impact.</p>
+            <div class="section-divider"></div>
+        </div>
+
+        @{
+            var tiers = new[] { "Platinum", "Gold", "Silver" };
+            foreach (var tier in tiers)
+            {
+                var group = Model.Where(p => p.Tier == tier).ToList();
+                if (!group.Any()) continue;
+                <div style="margin-bottom:48px;">
+                    <div class="d-flex align-center gap-2 mb-3">
+                        <span class="partner-tier tier-@tier.ToLower()">
+                            @(tier == "Platinum" ? "🏆" : tier == "Gold" ? "🥇" : "🥈") @tier Partners
+                        </span>
+                    </div>
+                    <div class="partners-grid">
+                        @foreach (var p in group)
+                        {
+                            <div class="card card-body text-center">
+                                @if (!string.IsNullOrEmpty(p.LogoPath))
+                                {
+                                    <img src="@p.LogoPath" alt="@p.Name" style="max-height:60px;object-fit:contain;margin:0 auto 14px;" />
+                                }
+                                else
+                                {
+                                    <div style="font-size:2.5rem;margin-bottom:14px;">🏢</div>
+                                }
+                                <h3 style="font-size:1rem;margin-bottom:6px;">@p.Name</h3>
+                                @if (!string.IsNullOrEmpty(p.Description))
+                                {
+                                    <p class="small">@p.Description</p>
+                                }
+                                @if (!string.IsNullOrEmpty(p.Website))
+                                {
+                                    <a href="@p.Website" target="_blank" class="btn btn-outline btn-sm mt-2">Visit</a>
+                                }
+                            </div>
+                        }
+                    </div>
+                </div>
+            }
+        }
+
+        @if (!Model.Any())
+        {
+            <div class="text-center" style="padding:60px 0;">
+                <div style="font-size:4rem;margin-bottom:16px;">🤝</div>
+                <h3>No partners yet</h3>
+                <p>Partner organizations will appear here once added.</p>
+            </div>
+        }
+    </div>
+</section>
+
+<section class="cta-banner">
+    <div class="container">
+        <h2>Become a Partner</h2>
+        <p>Is your NGO or organization making a difference? Partner with Give-AID to amplify your impact.</p>
+        <a class="btn btn-outline-white btn-lg" asp-controller="Home" asp-action="Contact">Get in Touch</a>
+    </div>
+</section>

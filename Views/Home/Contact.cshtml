@@ -1,0 +1,81 @@
+@{ ViewData["Title"] = "Contact Us"; }
+
+<section class="page-hero">
+    <div class="container">
+        <h1>Contact Us</h1>
+        <div class="breadcrumb">
+            <a asp-controller="Home" asp-action="Index">Home</a> / <span>Contact</span>
+        </div>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+        @if (TempData["ContactSuccess"] != null)
+        {
+            <div class="alert alert-success">✅ @TempData["ContactSuccess"]</div>
+        }
+
+        <div class="contact-grid">
+            <div>
+                <h2 style="margin-bottom:20px;">Get in Touch</h2>
+                <p style="margin-bottom:36px;">Have a question, want to partner with us, or just want to share your story? We'd love to hear from you.</p>
+
+                <div class="contact-info-item">
+                    <div class="contact-icon">📍</div>
+                    <div>
+                        <div class="fw-bold" style="color:var(--navy);margin-bottom:4px;">Address</div>
+                        <p class="small">123 Charity Lane, Gulberg III,<br/>Lahore, Pakistan</p>
+                    </div>
+                </div>
+                <div class="contact-info-item">
+                    <div class="contact-icon">📞</div>
+                    <div>
+                        <div class="fw-bold" style="color:var(--navy);margin-bottom:4px;">Phone</div>
+                        <p class="small">+92 42 3500 1234</p>
+                    </div>
+                </div>
+                <div class="contact-info-item">
+                    <div class="contact-icon">✉️</div>
+                    <div>
+                        <div class="fw-bold" style="color:var(--navy);margin-bottom:4px;">Email</div>
+                        <p class="small">info@giveaid.org</p>
+                    </div>
+                </div>
+                <div class="contact-info-item">
+                    <div class="contact-icon">🕐</div>
+                    <div>
+                        <div class="fw-bold" style="color:var(--navy);margin-bottom:4px;">Office Hours</div>
+                        <p class="small">Monday – Friday, 9:00am – 6:00pm PKT</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card card-body">
+                <h3 style="margin-bottom:24px;">Send a Message</h3>
+                <form method="post" asp-controller="Home" asp-action="Contact" class="contact-form">
+                    @Html.AntiForgeryToken()
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label">Your Name</label>
+                            <input type="text" name="name" class="form-control" placeholder="Muhammad Ali" required />
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Email Address</label>
+                            <input type="email" name="email" class="form-control" placeholder="ali@example.com" required />
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Subject</label>
+                        <input type="text" name="subject" class="form-control" placeholder="How can we help?" required />
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Message</label>
+                        <textarea name="message" class="form-control" rows="5" placeholder="Tell us more…" required></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-block">Send Message</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</section>

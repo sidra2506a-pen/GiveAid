@@ -1,0 +1,111 @@
+@{ ViewData["Title"] = "About Us"; }
+
+<section class="page-hero">
+    <div class="container">
+        <h1>About Give-AID</h1>
+        <div class="breadcrumb">
+            <a asp-controller="Home" asp-action="Index">Home</a> / <span>About</span>
+        </div>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;" class="about-grid">
+            <div>
+                <div class="badge" style="display:inline-block;background:rgba(249,115,22,.12);color:var(--orange);font-size:.8rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:6px 16px;border-radius:50px;margin-bottom:14px;">Our Story</div>
+                <h2 style="margin-bottom:18px;">Fighting Poverty Through Collective Compassion</h2>
+                <p style="margin-bottom:16px;">Give-AID was founded in 2015 with a simple but powerful belief — that every Pakistani, regardless of background, deserves access to food, education, healthcare, and clean water.</p>
+                <p style="margin-bottom:16px;">Over the past decade, we have channeled millions of rupees to verified causes, partnered with over 50 NGOs, and built a community of thousands of passionate donors.</p>
+                <p>Our transparent platform ensures every rupee reaches those who need it most, with full accountability and receipts for every donation.</p>
+                <div class="d-flex gap-2 mt-3" style="flex-wrap:wrap;">
+                    <a class="btn btn-primary" asp-controller="Donation" asp-action="Donate">Donate Now</a>
+                    <a class="btn btn-outline" asp-controller="Home" asp-action="Contact">Contact Us</a>
+                </div>
+            </div>
+            <div style="background:var(--light);border-radius:20px;padding:48px;text-align:center;">
+                <div style="font-size:5rem;margin-bottom:16px;">🌍</div>
+                <h3 style="font-size:2.5rem;color:var(--orange);">10+ Years</h3>
+                <p>of making a difference across Pakistan</p>
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:32px;">
+                    <div><div style="font-size:1.75rem;font-weight:800;color:var(--navy);">50+</div><div class="small text-muted">Partner NGOs</div></div>
+                    <div><div style="font-size:1.75rem;font-weight:800;color:var(--navy);">9</div><div class="small text-muted">Active Causes</div></div>
+                    <div><div style="font-size:1.75rem;font-weight:800;color:var(--navy);">PKR 50M+</div><div class="small text-muted">Funds Raised</div></div>
+                    <div><div style="font-size:1.75rem;font-weight:800;color:var(--navy);">100K+</div><div class="small text-muted">Lives Impacted</div></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section bg-light">
+    <div class="container">
+        <div class="section-heading">
+            <div class="badge">Our Values</div>
+            <h2>What Drives Us</h2>
+            <div class="section-divider"></div>
+        </div>
+        <div class="values-grid">
+            <div class="value-card">
+                <div class="icon">🤝</div>
+                <h3>Transparency</h3>
+                <p>Every donation is tracked, receipted and reported. You always know where your money goes.</p>
+            </div>
+            <div class="value-card">
+                <div class="icon">❤️</div>
+                <h3>Compassion</h3>
+                <p>We lead with empathy and believe every human life deserves dignity and opportunity.</p>
+            </div>
+            <div class="value-card">
+                <div class="icon">⚡</div>
+                <h3>Impact</h3>
+                <p>We measure success by real-world outcomes — lives fed, children educated, families supported.</p>
+            </div>
+            <div class="value-card">
+                <div class="icon">🛡️</div>
+                <h3>Accountability</h3>
+                <p>Rigorous vetting of NGOs and cause verification before every rupee is disbursed.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+        <div class="section-heading">
+            <div class="badge">Team</div>
+            <h2>Leadership Team</h2>
+            <div class="section-divider"></div>
+        </div>
+        <div class="team-grid">
+            @{
+                var team = new[] {
+                    ("Dr. Hana Qureshi","Executive Director","HQ"),
+                    ("Bilal Memon","Head of Operations","BM"),
+                    ("Sara Farooq","Donor Relations","SF"),
+                    ("Kamran Ali","Tech & Platforms","KA"),
+                };
+                foreach (var (name, role, initials) in team)
+                {
+                    <div class="team-card">
+                        <div class="avatar-wrap">@initials</div>
+                        <h3 style="margin-bottom:4px;">@name</h3>
+                        <p class="small">@role</p>
+                    </div>
+                }
+            }
+        </div>
+    </div>
+</section>
+
+<section class="cta-banner">
+    <div class="container">
+        <h2>Join Our Mission</h2>
+        <p>Become a donor, volunteer or partner NGO and help us reach more lives.</p>
+        <a class="btn btn-outline-white btn-lg" asp-controller="User" asp-action="Register">Get Involved</a>
+    </div>
+</section>
+
+<style>
+@@media(max-width:768px){.about-grid{grid-template-columns:1fr!important;}}
+</style>

@@ -1,0 +1,65 @@
+@model List<GiveAID.Models.Query>
+@{ ViewData["Title"] = "Queries"; Layout = "_AdminLayout"; }
+
+<div class="admin-topbar">
+    <h2>Support Queries (@Model.Count)</h2>
+    <div>
+        <span class="badge badge-warning">@Model.Count(q => q.Status == "pending") pending</span>
+        <span class="badge badge-success" style="margin-left:8px;">@Model.Count(q => q.Status == "replied") replied</span>
+    </div>
+</div>
+
+<div class="card">
+    <div class="table-wrap">
+        <table class="table">
+            <thead><tr><th>Name</th><th>Email</th><th>Subject</th><th>Status</th><th>Date</th><th>Action</th></tr></thead>
+            <tbody>
+                @foreach (var q in Model)
+                {
+                    <tr>
+                        <td class="fw-bold">@q.Name</td>
+                        <td class="small">@q.Email</td>
+                        <td>@q.Subject</td>
+                        <td><span class="badge @(q.Status == "replied" ? "badge-success" : "badge-warning")">@q.Status</span></td>
+                        <td class="small">@q.CreatedAt.ToString("dd MMM yy")</td>
+                        <td>
+                            <button class="btn btn-sm btn-outline" onclick="openReply('@q.Id','@Html.Raw(q.Subject)')">Reply</button>
+                        </td>
+                    </tr>
+                }
+                @if (!Model.Any())
+                {
+                    <tr><td colspan="6" class="text-center" style="padding:40px;">No queries yet.</td></tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<!-- Reply Modal -->
+<div class="modal-overlay" id="replyModal">
+    <div class="modal-box">
+        <button class="modal-close" onclick="document.getElementById('replyModal').classList.remove('active')">✕</button>
+        <h3 style="margin-bottom:6px;">Reply to Query</h3>
+        <p class="small text-muted mb-3" id="replySubject"></p>
+        <form asp-action="ReplyQuery" asp-controller="Admin" method="post">
+            @Html.AntiForgeryToken()
+            <input type="hidden" name="id" id="replyId" />
+            <div class="form-group">
+                <label class="form-label">Your Reply</label>
+                <textarea name="reply" class="form-control" rows="5" placeholder="Type your reply…" required></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary btn-block">Send Reply via Email</button>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+<script>
+function openReply(id, subject) {
+    document.getElementById('replyId').value = id;
+    document.getElementById('replySubject').textContent = 'Subject: ' + subject;
+    document.getElementById('replyModal').classList.add('active');
+}
+</script>
+}

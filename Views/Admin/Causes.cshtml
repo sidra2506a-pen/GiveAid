@@ -1,0 +1,67 @@
+@model List<GiveAID.Models.Cause>
+@{ ViewData["Title"] = "Causes"; Layout = "_AdminLayout"; }
+
+<div class="admin-topbar">
+    <h2>Causes</h2>
+    <button class="btn btn-primary btn-sm" onclick="document.getElementById('causeModal').classList.add('active')">+ Add Cause</button>
+</div>
+
+<div class="card">
+    <div class="table-wrap">
+        <table class="table">
+            <thead><tr><th>Icon</th><th>Name</th><th>Goal</th><th>Raised</th><th>%</th><th>Status</th></tr></thead>
+            <tbody>
+                @foreach (var c in Model)
+                {
+                    var pct = c.GoalAmount > 0 ? Math.Min((double)(c.RaisedAmount / c.GoalAmount * 100), 100) : 0;
+                    <tr>
+                        <td style="font-size:1.5rem;">@c.Icon</td>
+                        <td class="fw-bold">@c.Name</td>
+                        <td>PKR @c.GoalAmount.ToString("N0")</td>
+                        <td style="color:var(--orange);">PKR @c.RaisedAmount.ToString("N0")</td>
+                        <td><span class="badge badge-info">@pct.ToString("0")%</span></td>
+                        <td><span class="badge @(c.IsActive ? "badge-success" : "badge-muted")">@(c.IsActive ? "Active" : "Inactive")</span></td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<!-- Add Cause Modal -->
+<div class="modal-overlay" id="causeModal">
+    <div class="modal-box">
+        <button class="modal-close" onclick="document.getElementById('causeModal').classList.remove('active')">✕</button>
+        <h3 style="margin-bottom:20px;">Add New Cause</h3>
+        <form asp-action="SaveCause" asp-controller="Admin" method="post">
+            @Html.AntiForgeryToken()
+            <div class="form-group">
+                <label class="form-label">Name</label>
+                <input type="text" name="Name" class="form-control" required />
+            </div>
+            <div class="form-group">
+                <label class="form-label">Icon (Emoji)</label>
+                <input type="text" name="Icon" class="form-control" placeholder="🌊" maxlength="5" />
+            </div>
+            <div class="form-group">
+                <label class="form-label">Slug (URL key)</label>
+                <input type="text" name="Slug" class="form-control" placeholder="flood-relief" required />
+            </div>
+            <div class="form-group">
+                <label class="form-label">Description</label>
+                <textarea name="Description" class="form-control" rows="3"></textarea>
+            </div>
+            <div class="form-row">
+                <div class="form-group">
+                    <label class="form-label">Goal Amount (PKR)</label>
+                    <input type="number" name="GoalAmount" class="form-control" required />
+                </div>
+                <div class="form-check" style="align-items:flex-end;padding-bottom:8px;">
+                    <input type="checkbox" name="IsActive" value="true" checked />
+                    <label class="form-label" style="font-weight:400;margin:0;">Active</label>
+                </div>
+            </div>
+            <button type="submit" class="btn btn-primary btn-block">Save Cause</button>
+        </form>
+    </div>
+</div>

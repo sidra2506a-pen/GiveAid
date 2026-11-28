@@ -1,0 +1,247 @@
+@{
+    ViewData["Title"] = "My Dashboard";
+    var user = ViewBag.User as GiveAID.Models.ApplicationUser;
+    var donations = ViewBag.Donations as List<GiveAID.Models.Donation> ?? new();
+    var interests = ViewBag.Interests as List<GiveAID.Models.ProgrammeInterest> ?? new();
+    var queries = ViewBag.Queries as List<GiveAID.Models.Query> ?? new();
+    var causes = ViewBag.Causes as List<GiveAID.Models.Cause> ?? new();
+    var programmes = ViewBag.Programmes as List<GiveAID.Models.Programme> ?? new();
+    decimal totalDonated = ViewBag.TotalDonated ?? 0m;
+}
+
+<section class="page-hero">
+    <div class="container">
+        <h1>My Dashboard</h1>
+        <div class="breadcrumb">
+            <a asp-controller="Home" asp-action="Index">Home</a> / <span>Dashboard</span>
+        </div>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+        @if (TempData["ProfileSuccess"] != null)
+        {
+            <div class="alert alert-success">✅ @TempData["ProfileSuccess"]</div>
+        }
+
+        <div class="dashboard-layout">
+            <!-- Sidebar Nav -->
+            <div class="dashboard-nav">
+                <div style="text-align:center;padding-bottom:20px;border-bottom:1px solid var(--border);margin-bottom:16px;">
+                    <div class="avatar-wrap" style="width:60px;height:60px;border-radius:50%;background:var(--navy);display:flex;align-items:center;justify-content:center;color:white;font-size:1.3rem;font-weight:800;margin:0 auto 10px;">@user?.FirstName?[0]@user?.LastName?[0]</div>
+                    <div class="fw-bold" style="color:var(--navy);">@user?.FullName</div>
+                    <div class="small text-muted">@user?.Email</div>
+                </div>
+                <a class="dash-nav-link active" data-panel="panel-overview">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+                    Overview
+                </a>
+                <a class="dash-nav-link" data-panel="panel-donations">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 21 12 17.77 5.82 21 7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                    Donations
+                </a>
+                <a class="dash-nav-link" data-panel="panel-programmes">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg>
+                    Programmes
+                </a>
+                <a class="dash-nav-link" data-panel="panel-queries">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+                    My Queries
+                </a>
+                <a class="dash-nav-link" data-panel="panel-profile">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                    Profile
+                </a>
+                <div style="border-top:1px solid var(--border);margin-top:16px;padding-top:16px;">
+                    <a class="dash-nav-link" asp-controller="Donation" asp-action="Donate">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>
+                        Donate Again
+                    </a>
+                    <a class="dash-nav-link" asp-controller="User" asp-action="Logout" style="color:#ef4444;">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4M16 17l5-5-5-5M21 12H9"/></svg>
+                        Logout
+                    </a>
+                </div>
+            </div>
+
+            <!-- Main Panels -->
+            <div>
+                <!-- Overview -->
+                <div id="panel-overview" class="dash-panel">
+                    <h2 style="margin-bottom:24px;">Welcome back, @user?.FirstName! 👋</h2>
+                    <div class="dash-stat-grid">
+                        <div class="dash-stat">
+                            <div class="num">@donations.Count</div>
+                            <div class="lbl">Total Donations</div>
+                        </div>
+                        <div class="dash-stat">
+                            <div class="num">PKR @totalDonated.ToString("N0")</div>
+                            <div class="lbl">Amount Donated</div>
+                        </div>
+                        <div class="dash-stat">
+                            <div class="num">@interests.Count</div>
+                            <div class="lbl">Programmes Joined</div>
+                        </div>
+                    </div>
+                    <div class="card card-body" style="margin-top:0;">
+                        <h3 style="margin-bottom:16px;">Recent Activity</h3>
+                        @if (!donations.Any())
+                        {
+                            <p>You haven't donated yet. <a asp-controller="Donation" asp-action="Donate" style="color:var(--orange);">Make your first donation →</a></p>
+                        }
+                        else
+                        {
+                            @foreach (var d in donations.Take(3))
+                            {
+                                <div class="d-flex justify-between align-center" style="padding:12px 0;border-bottom:1px solid var(--border);">
+                                    <div>
+                                        <div class="fw-bold small">@d.Cause?.Name</div>
+                                        <div class="small text-muted">@d.CreatedAt.ToString("dd MMM yyyy") · @d.ReceiptNumber</div>
+                                    </div>
+                                    <div class="fw-bold" style="color:var(--navy);">PKR @d.Amount.ToString("N0")</div>
+                                </div>
+                            }
+                        }
+                    </div>
+                </div>
+
+                <!-- Donations -->
+                <div id="panel-donations" class="dash-panel">
+                    <div class="d-flex justify-between align-center mb-3">
+                        <h2>My Donations</h2>
+                        <a class="btn btn-primary btn-sm" asp-controller="Donation" asp-action="Donate">+ Donate</a>
+                    </div>
+                    <div class="card">
+                        <div class="table-wrap">
+                            <table class="table">
+                                <thead>
+                                    <tr>
+                                        <th>Receipt</th><th>Cause</th><th>Amount</th><th>Type</th><th>Status</th><th>Date</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @if (!donations.Any())
+                                    {
+                                        <tr><td colspan="6" class="text-center" style="padding:32px;">No donations yet.</td></tr>
+                                    }
+                                    @foreach (var d in donations)
+                                    {
+                                        <tr>
+                                            <td class="small">@d.ReceiptNumber</td>
+                                            <td>@d.Cause?.Name</td>
+                                            <td class="fw-bold">PKR @d.Amount.ToString("N0")</td>
+                                            <td>@d.DonationType</td>
+                                            <td><span class="badge badge-success">@d.Status</span></td>
+                                            <td class="small">@d.CreatedAt.ToString("dd MMM yy")</td>
+                                        </tr>
+                                    }
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Programmes -->
+                <div id="panel-programmes" class="dash-panel">
+                    <h2 style="margin-bottom:24px;">My Programmes</h2>
+                    @if (!interests.Any())
+                    {
+                        <div class="card card-body text-center">
+                            <div style="font-size:3rem;margin-bottom:12px;">📋</div>
+                            <p>No programmes registered yet. <a asp-controller="Home" asp-action="Programmes" style="color:var(--orange);">Browse Programmes →</a></p>
+                        </div>
+                    }
+                    else
+                    {
+                        <div class="programmes-grid">
+                            @foreach (var pi in interests)
+                            {
+                                <div class="card card-body">
+                                    <div class="prog-badge @pi.Programme?.Status?.ToLower()">@pi.Programme?.Status</div>
+                                    <h3>@pi.Programme?.Name</h3>
+                                    <p class="small">@pi.Programme?.Location · @pi.Programme?.DateInfo</p>
+                                    <div class="small text-muted mt-1">Registered: @pi.RegisteredAt.ToString("dd MMM yyyy")</div>
+                                </div>
+                            }
+                        </div>
+                    }
+                </div>
+
+                <!-- Queries -->
+                <div id="panel-queries" class="dash-panel">
+                    <h2 style="margin-bottom:24px;">My Queries</h2>
+                    <div class="card">
+                        <div class="table-wrap">
+                            <table class="table">
+                                <thead>
+                                    <tr><th>Subject</th><th>Status</th><th>Date</th><th>Admin Reply</th></tr>
+                                </thead>
+                                <tbody>
+                                    @if (!queries.Any())
+                                    {
+                                        <tr><td colspan="4" class="text-center" style="padding:32px;">No queries sent yet. <a asp-controller="Home" asp-action="Contact" style="color:var(--orange);">Contact Us →</a></td></tr>
+                                    }
+                                    @foreach (var q in queries)
+                                    {
+                                        <tr>
+                                            <td>@q.Subject</td>
+                                            <td><span class="badge @(q.Status == "replied" ? "badge-success" : "badge-warning")">@q.Status</span></td>
+                                            <td class="small">@q.CreatedAt.ToString("dd MMM yy")</td>
+                                            <td class="small">@(q.AdminReply ?? "—")</td>
+                                        </tr>
+                                    }
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Profile -->
+                <div id="panel-profile" class="dash-panel">
+                    <h2 style="margin-bottom:24px;">Edit Profile</h2>
+                    <div class="card card-body">
+                        <form asp-controller="User" asp-action="UpdateProfile" method="post">
+                            @Html.AntiForgeryToken()
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label class="form-label">First Name</label>
+                                    <input type="text" name="firstName" class="form-control" value="@user?.FirstName" required />
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Last Name</label>
+                                    <input type="text" name="lastName" class="form-control" value="@user?.LastName" required />
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Email (read-only)</label>
+                                <input type="email" class="form-control" value="@user?.Email" readonly style="background:var(--light);cursor:not-allowed;" />
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label class="form-label">Phone</label>
+                                    <input type="text" name="phone" class="form-control" value="@user?.Phone" />
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">City</label>
+                                    <input type="text" name="city" class="form-control" value="@user?.City" />
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label class="form-label">Occupation</label>
+                                    <input type="text" name="occupation" class="form-control" value="@user?.Occupation" />
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Organization</label>
+                                    <input type="text" name="organization" class="form-control" value="@user?.Organization" />
+                                </div>
+                            </div>
+                            <button type="submit" class="btn btn-primary">Save Changes</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

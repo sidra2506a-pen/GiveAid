@@ -1,0 +1,99 @@
+@model GiveAID.ViewModels.RegisterVM
+@{ ViewData["Title"] = "Register"; Layout = "_Layout"; }
+
+<section class="auth-wrapper">
+    <div class="auth-card">
+        <div class="auth-logo">
+            <div class="logo-mark">G</div>
+            <h2 style="margin-top:10px;">Create Account</h2>
+            <p class="text-muted small">Join thousands of donors making a difference</p>
+        </div>
+
+        <div class="card">
+            <div class="card-body">
+                @if (!ViewData.ModelState.IsValid)
+                {
+                    <div class="alert alert-danger">
+                        @foreach (var e in ViewData.ModelState.Values.SelectMany(v => v.Errors))
+                        {
+                            <div>⚠️ @e.ErrorMessage</div>
+                        }
+                    </div>
+                }
+
+                <form asp-action="Register" asp-controller="User" method="post">
+                    @Html.AntiForgeryToken()
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label" asp-for="FirstName">First Name *</label>
+                            <input asp-for="FirstName" class="form-control" placeholder="Muhammad" />
+                            <span asp-validation-for="FirstName" class="invalid-feedback"></span>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" asp-for="LastName">Last Name *</label>
+                            <input asp-for="LastName" class="form-control" placeholder="Ali" />
+                            <span asp-validation-for="LastName" class="invalid-feedback"></span>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" asp-for="Email">Email *</label>
+                        <input asp-for="Email" type="email" class="form-control" placeholder="ali@example.com" />
+                        <span asp-validation-for="Email" class="invalid-feedback"></span>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" asp-for="Username">Username *</label>
+                        <input asp-for="Username" class="form-control" placeholder="muhammad_ali" />
+                        <span asp-validation-for="Username" class="invalid-feedback"></span>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label" asp-for="Password">Password *</label>
+                            <input asp-for="Password" type="password" class="form-control" placeholder="Min 6 chars" />
+                            <span asp-validation-for="Password" class="invalid-feedback"></span>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" asp-for="ConfirmPassword">Confirm Password *</label>
+                            <input asp-for="ConfirmPassword" type="password" class="form-control" placeholder="Repeat password" />
+                            <span asp-validation-for="ConfirmPassword" class="invalid-feedback"></span>
+                        </div>
+                    </div>
+
+                    <details style="margin-bottom:20px;">
+                        <summary style="cursor:pointer;font-weight:600;color:var(--navy);font-size:.9rem;padding:8px 0;">Optional: Additional Details</summary>
+                        <div style="padding-top:16px;">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label class="form-label" asp-for="Phone">Phone</label>
+                                    <input asp-for="Phone" class="form-control" placeholder="+92 300 1234567" />
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label" asp-for="City">City</label>
+                                    <input asp-for="City" class="form-control" placeholder="Lahore" />
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label class="form-label" asp-for="Occupation">Occupation</label>
+                                    <input asp-for="Occupation" class="form-control" placeholder="Engineer" />
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label" asp-for="Organization">Organization</label>
+                                    <input asp-for="Organization" class="form-control" placeholder="Company / School" />
+                                </div>
+                            </div>
+                        </div>
+                    </details>
+
+                    <button type="submit" class="btn btn-primary btn-block">Create Account</button>
+                </form>
+
+                <div class="auth-divider">or</div>
+                <div class="text-center small">
+                    Already have an account? <a asp-controller="User" asp-action="Login" style="color:var(--orange);font-weight:600;">Sign In</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+@section Scripts { @await Html.PartialAsync("_ValidationScriptsPartial") }

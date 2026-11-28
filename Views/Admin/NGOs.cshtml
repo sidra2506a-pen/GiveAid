@@ -1,0 +1,42 @@
+@model List<GiveAID.Models.NGO>
+@{ ViewData["Title"] = "NGOs"; Layout = "_AdminLayout"; }
+
+<div class="admin-topbar">
+    <h2>NGO Applications (@Model.Count)</h2>
+</div>
+
+<div class="card">
+    <div class="table-wrap">
+        <table class="table">
+            <thead><tr><th>Name</th><th>Contact</th><th>Focus Area</th><th>Status</th><th>Registered</th><th>Action</th></tr></thead>
+            <tbody>
+                @foreach (var n in Model)
+                {
+                    <tr>
+                        <td class="fw-bold">@n.Name</td>
+                        <td class="small">@n.ContactPerson<br/>@n.Email</td>
+                        <td>@n.FocusArea</td>
+                        <td>
+                            <span class="badge @(n.Status == "Approved" ? "badge-success" : n.Status == "Rejected" ? "badge-danger" : "badge-warning")">
+                                @n.Status
+                            </span>
+                        </td>
+                        <td class="small">@n.RegisteredAt.ToString("dd MMM yy")</td>
+                        <td>
+                            <form asp-action="UpdateNGOStatus" asp-controller="Admin" method="post" style="display:flex;gap:6px;">
+                                @Html.AntiForgeryToken()
+                                <input type="hidden" name="id" value="@n.Id" />
+                                <button type="submit" name="status" value="Approved" class="btn btn-sm btn-primary">Approve</button>
+                                <button type="submit" name="status" value="Rejected" class="btn btn-sm btn-outline" style="border-color:#ef4444;color:#ef4444;">Reject</button>
+                            </form>
+                        </td>
+                    </tr>
+                }
+                @if (!Model.Any())
+                {
+                    <tr><td colspan="6" class="text-center" style="padding:40px;">No NGO applications yet.</td></tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

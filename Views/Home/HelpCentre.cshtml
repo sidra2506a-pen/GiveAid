@@ -1,0 +1,55 @@
+@{ ViewData["Title"] = "Help Centre"; }
+
+<section class="page-hero">
+    <div class="container">
+        <h1>Help Centre</h1>
+        <div class="breadcrumb">
+            <a asp-controller="Home" asp-action="Index">Home</a> / <span>Help</span>
+        </div>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container" style="max-width:800px;">
+        <div class="section-heading">
+            <div class="badge">FAQ</div>
+            <h2>Frequently Asked Questions</h2>
+            <div class="section-divider"></div>
+        </div>
+
+        @{
+            var faqs = new[] {
+                ("How do I make a donation?", "Click 'Donate Now' anywhere on the site. Select your cause, enter your amount, fill in your details and complete the payment. You'll receive a receipt by email immediately."),
+                ("Is my donation tax deductible?", "Give-AID is registered under Pakistan's NGO regulations. You may be eligible for tax exemptions — please consult your tax advisor with the receipt we email you."),
+                ("How does Give-AID verify NGOs?", "Every NGO undergoes a 3-stage vetting process: document verification, field visit, and financial audit before being listed on our platform."),
+                ("Can I donate anonymously?", "Yes! During checkout, check the 'Donate Anonymously' box. Your name won't appear on public donor lists, but you'll still receive your personal receipt."),
+                ("What payment methods are accepted?", "We accept all major debit/credit cards (Visa, Mastercard). JazzCash and EasyPaisa integrations are coming soon."),
+                ("Can I cancel a recurring donation?", "Yes. Log in to your dashboard, go to Donations, and cancel your recurring donation from there at any time."),
+                ("How do I register as a member?", "Click 'Register' in the navigation bar and fill in your details. Membership is free and gives you a personal dashboard, donation history and programme registration."),
+                ("I didn't receive my receipt email — what do I do?", "Check your spam/junk folder first. If it's not there, contact us via the Contact page and we'll resend it within 24 hours."),
+            };
+            foreach (var (q, a) in faqs)
+            {
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>@q</span>
+                        <span class="icon">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>@a</p>
+                    </div>
+                </div>
+            }
+        }
+
+        <div class="card card-body text-center mt-3" style="border:2px dashed var(--border);">
+            <div style="font-size:2rem;margin-bottom:12px;">💬</div>
+            <h3>Still need help?</h3>
+            <p>Our support team is available Monday – Friday, 9am – 6pm PKT.</p>
+            <div class="d-flex gap-2 justify-between mt-2" style="justify-content:center;flex-wrap:wrap;">
+                <a class="btn btn-primary" asp-controller="Home" asp-action="Contact">Send a Message</a>
+                <a class="btn btn-outline" href="mailto:support@giveaid.org">Email Support</a>
+            </div>
+        </div>
+    </div>
+</section>
